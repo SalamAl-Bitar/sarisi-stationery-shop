@@ -1,0 +1,117 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+  <h4>Branches in {{ city }}</h4>
+  <form method="get" class="mb-3">
+    <input type="text" name="city" class="form-control" placeholder="Enter city..." value="{{ city }}">
+    <button class="btn btn-primary mt-2">Search</button>
+  </form>
+
+  {% if branches %}
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        {% for col in branches[0].keys() %}
+        <th>{{ col }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for branch in branches %}
+      <tr>
+        {% for value in branch.values() %}
+        <td>{{ value }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No branches found for city "{{ city }}"</p>
+  {% endif %}
+</div>
+
+<h4 class="mt-5">Managers by Branch</h4>
+
+<form method="get" class="mb-3">
+  <!-- Keep other query params like city if needed -->
+  <input type="hidden" name="city" value="{{ city }}">
+
+  <div class="row">
+    <div class="col-md-6">
+      <input type="text" name="manager_branch" class="form-control" placeholder="Search branch name..." value="{{ request.args.get('manager_branch', '') }}">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary">Search</button>
+    </div>
+  </div>
+</form>
+
+{% if managers %}
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      {% for col in managers[0].keys() %}
+        <th>{{ col }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in managers %}
+    <tr>
+      {% for value in row.values() %}
+        <td>{{ value }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p>No managers found{% if request.args.get('manager_branch') %} for "{{ request.args.get('manager_branch') }}"{% endif %}.</p>
+{% endif %}
+
+<h4 class="mt-5">Total Supplies at Branch "{{ branch_name }}" {% if category %} for Category "{{ category }}" with the supplier name {% endif %} </h4>
+<form method="get" class="mb-3">
+  <div class="row">
+    <div class="col-md-4">
+      <label>Branch Name:</label>
+      <input type="text" name="branch_name" class="form-control" value="{{ branch_name }}">
+    </div>
+    <div class="col-md-4">
+      <label>Category:</label>
+      <input type="text" name="category" class="form-control" value="{{ category }}">
+    </div>
+    <div class="col-md-4 mt-4">
+      <button class="btn btn-primary mt-2">Filter</button>
+    </div>
+  </div>
+</form>
+
+{% if product_summary %}
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      {% for col in product_summary[0].keys() %}
+        <th>{{ col }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in product_summary %}
+  <tr>
+    <td>{{ row.SupplierName }}</td>
+    <td>{{ row.BranchName }}</td>
+    <td>{{ row.CategoryName }}</td>
+    <td>{{ row.TotalSupplied }}</td>
+    <tr>
+      {% for val in row.values() %}
+        <td>{{ val }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p>No products found for the selected branch{{ ' and category' if category else '' }}.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+  <h4>Add New Purchase</h4>
+  <form method="POST">
+    <div class="form-group">
+      <label>Supplier</label>
+      <select name="supplier_id" class="form-control" required>
+        {% for supplier in suppliers %}
+          <option value="{{ supplier.SupplierID }}">{{ supplier.Name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Warehouse</label>
+      <select name="warehouse_id" class="form-control" required>
+        {% for warehouse in warehouses %}
+          <option value="{{ warehouse.WarehouseID }}">{{ warehouse.Name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <h5>Purchase Details</h5>
+    <div id="purchase-details-container">
+      <div class="purchase-detail-row row mb-3">
+        <div class="col">
+          <select name="product_ids[]" class="form-control" required>
+            <option value="">Select product</option>
+            {% for product in products %}
+              <option value="{{ product.ProductID }}">{{ product.Name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col">
+          <input type="number" name="quantities[]" class="form-control" min="1" placeholder="Quantity" required>
+        </div>
+        <div class="col">
+          <input type="number" step="0.01" name="unit_costs[]" class="form-control" min="0" placeholder="Unit Cost" required>
+        </div>
+        <div class="col">
+          <button type="button" class="btn btn-danger remove-row">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary mb-3" id="add-row-btn">Add Product</button>
+
+    <button class="btn btn-primary" type="submit">Add Purchase</button>
+  </form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  $(document).ready(function() {
+    $('#add-row-btn').click(function() {
+      const newRow = $('.purchase-detail-row').first().clone();
+      newRow.find('select').val('');
+      newRow.find('input').val('');
+      $('#purchase-details-container').append(newRow);
+    });
+
+    $(document).on('click', '.remove-row', function() {
+      if ($('.purchase-detail-row').length > 1) {
+        $(this).closest('.purchase-detail-row').remove();
+      } else {
+        alert('At least one product is required.');
+      }
+    });
+  });
+</script>
+{% endblock %}

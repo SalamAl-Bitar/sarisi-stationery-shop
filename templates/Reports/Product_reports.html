@@ -1,0 +1,79 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+
+  <h4 class="mb-4">Product Reports</h4>
+
+  <form method="POST" class="mb-4">
+    <div class="row">
+      <div class="col-md-4">
+        <label>Select Report Type:</label>
+        <select name="query_type" class="form-select">
+          <option value="bestselling" {% if selected_category %}selected{% endif %}>Best-Selling Products</option>
+          <option value="top_category" {% if selected_category %}selected{% endif %}>Top Categories</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label>Time Period (months):</label>
+        <input type="number" name="time_period" class="form-control" value="{{ selected_time_period or 1 }}">
+      </div>
+
+      <div class="col-md-4">
+        <label>Category (optional):</label>
+        <select name="category_id" class="form-select">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+          <option value="{{ cat.CategoryID }}" {% if selected_category == cat.CategoryID|string %}selected{% endif %}>
+            {{ cat.CategoryName }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-12 mt-3">
+        <button class="btn btn-primary">Generate Report</button>
+      </div>
+    </div>
+  </form>
+
+  <h5>📦 Zero Inventory Products</h5>
+  {% if zero_inventory_products %}
+  <table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+      {% for p in zero_inventory_products %}
+      <tr><td>{{ p.ProductID }}</td><td>{{ p.Name }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No products with zero inventory.</p>
+  {% endif %}
+
+  {% if bestselling_products %}
+  <h5 class="mt-5">🔥 Best-Selling Products (Last {{ selected_time_period }} Month{{ 's' if selected_time_period|int > 1 else '' }})</h5>
+  <table class="table table-bordered">
+    <thead><tr><th>Product</th><th>Total Sold</th></tr></thead>
+    <tbody>
+      {% for p in bestselling_products %}
+      <tr><td>{{ p.Name }}</td><td>{{ p.TotalSold }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if top_category_sales %}
+  <h5 class="mt-5">🏆 Top Categories (Last {{ selected_time_period }} Month{{ 's' if selected_time_period|int > 1 else '' }})</h5>
+  <table class="table table-bordered">
+    <thead><tr><th>Category</th><th>Total Sales</th></tr></thead>
+    <tbody>
+      {% for c in top_category_sales %}
+      <tr><td>{{ c.CategoryName }}</td><td>{{ c.TotalSales }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+</div>
+{% endblock %}

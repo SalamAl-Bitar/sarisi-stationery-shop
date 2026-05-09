@@ -1,0 +1,71 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h4 class="card-title">Add New Order</h4>
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label>Customer</label>
+          <select name="customer_id" class="form-select" required>
+            {% for customer in customers %}
+            <option value="{{ customer.CustomerID }}">{{ customer.Name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label>Branch</label>
+          <select name="branch_id" class="form-select" required>
+            {% for branch in branches %}
+            <option value="{{ branch.BranchID }}">{{ branch.Name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="row mb-3">
+  <div class="col-md-6">
+    <label>Order Date</label>
+    <input type="date" name="order_date" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label>Status</label>
+    <select name="status" class="form-select" required>
+      <option value="Pending">Pending</option>
+      <option value="Done">Done</option>
+    </select>
+  </div>
+</div>
+      <hr>
+      <h5>Products</h5>
+      <div id="product-container"></div>
+      <button type="button" class="btn btn-secondary mb-3" onclick="addProductRow()">+ Add Product</button>
+
+      <button type="submit" class="btn btn-success">Create Order</button>
+      <a href="{{ url_for('order.view_orders') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+<script>
+  let productIndex = 0;
+  function addProductRow() {
+    const container = document.getElementById('product-container');
+    const html = `
+      <div class="row mb-2">
+        <div class="col-md-8">
+          <select name="product_ids[]" class="form-select" required>
+            {% for p in products %}
+            <option value="{{ p.ProductID }}">{{ p.Name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <input type="number" name="quantities[]" class="form-control" placeholder="Quantity" required>
+        </div>
+      </div>`;
+    container.insertAdjacentHTML('beforeend', html);
+  }
+</script>
+{% endblock %}
+

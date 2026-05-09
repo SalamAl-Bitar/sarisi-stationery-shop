@@ -1,0 +1,34 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h4 class="card-title">Add Customer</h4>
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label>Name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Phone</label>
+        <input type="text" name="phone" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Customer Type</label>
+        <select name="type" class="form-control" required>
+          <option value="Individual">Individual</option>
+          <option value="Institution">Institution</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-success">Add Customer</button>
+      <a href="{{ url_for('customers.view_customers') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+  <h4>Add New Sale</h4>
+  <form method="POST">
+    <div class="form-group">
+      <label>Sale ID</label>
+      <input type="number" name="SaleID" class="form-control" required>
+    </div>
+    <div class="form-group">
+      <label>Order ID</label>
+      <input type="number" name="OrderID" class="form-control" required>
+    </div>
+    <div class="form-group">
+      <label>Product ID</label>
+      <input type="number" name="ProductID" class="form-control" required>
+    </div>
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" name="Quantity" class="form-control" required>
+    </div>
+    <div class="form-group">
+      <label>Sale Price</label>
+      <input type="number" step="0.01" name="SalePrice" class="form-control" required>
+    </div>
+    <button class="btn btn-primary" type="submit">Add Sale</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  $(document).ready(function () {
+    $('#salesTable').DataTable({
+      "pageLength": 5,
+      "lengthMenu": [5, 10, 25, 50],
+    });
+  });
+</script>
+{% endblock %}

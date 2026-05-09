@@ -1,0 +1,134 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-4">Sales Report</h3>
+
+  <!-- Filter Form -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="POST" class="row g-3">
+        <div class="col-md-5">
+          <label for="branch_id" class="form-label">Branch</label>
+          <select name="branch_id" id="branch_id" class="form-select">
+            <option value="">Select branch</option>
+            {% for b in branches %}
+              <option value="{{ b.BranchID }}" {% if selected_branch == b.BranchID|string %}selected{% endif %}>{{ b.BranchName }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label for="category_id" class="form-label">Category</label>
+          <select name="category_id" id="category_id" class="form-select">
+            <option value="">Select category</option>
+            {% for c in categories %}
+              <option value="{{ c.CategoryID }}" {% if selected_category == c.CategoryID|string %}selected{% endif %}>{{ c.CategoryName }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Branch Sales -->
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Sales by Branch (Last 3 Months)</h5>
+      <input class="form-control w-25" type="text" placeholder="Search..." onkeyup="filterTable(this, 'branchSalesTable')">
+    </div>
+    <div class="card-body">
+      <table class="table" id="branchSalesTable">
+        <thead><tr><th>Branch</th><th>Total Sales</th></tr></thead>
+        <tbody>
+          {% for row in branch_sales %}
+            <tr><td>{{ row.BranchName }}</td><td>${{ row.TotalSales }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Monthly Revenue -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">Monthly Sales (Last 6 Months)</h5>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        <thead><tr><th>Month</th><th>Revenue</th></tr></thead>
+        <tbody>
+          {% for row in monthly_sales %}
+            <tr><td>{{ row.SaleMonth }}</td><td>${{ row.Revenue }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  {% if selected_branch and selected_category %}
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Filtered Sales (Last 10)</h5>
+    <input class="form-control w-25" type="text" placeholder="Search..." onkeyup="filterTable(this, 'filteredSalesTable')">
+  </div>
+  <div class="card-body">
+    {% if sales_results %}
+    <table class="table" id="filteredSalesTable">
+      <thead>
+        <tr>
+          <th>Sale ID</th>
+          <th>Date</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Branch</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sales_results %}
+        <tr>
+          <td>{{ s.SaleID }}</td>
+          <td>{{ s.OrderDate.strftime('%Y-%m-%d') }}</td>
+          <td>{{ s.ProductName }}</td>
+          <td>{{ s.Quantity }}</td>
+          <td>${{ s.SalePrice }}</td>
+          <td>{{ s.BranchID }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No sales found for the selected branch and category.</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+
+</div>
+
+<script>
+function filterTable(input, tableId) {
+  const filter = input.value.toLowerCase();
+  const table = document.getElementById(tableId);
+  const trs = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+  for (let i = 0; i < trs.length; i++) {
+    let rowVisible = false;
+    const tds = trs[i].getElementsByTagName('td');
+    for (let j = 0; j < tds.length; j++) {
+      const cellText = tds[j].textContent || tds[j].innerText;
+      if (cellText.toLowerCase().includes(filter)) {
+        rowVisible = true;
+        break;
+      }
+    }
+    trs[i].style.display = rowVisible ? "" : "none";
+  }
+}
+</script>
+
+{% endblock %}

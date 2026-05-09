@@ -1,0 +1,91 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title mb-0">Inventory</h4>
+    <a href="{{ url_for('inventory.add_inventory') }}" class="btn btn-primary">➕ Add Inventory</a>
+  </div>
+
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by product or warehouse...">
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover" id="inventoryTable">
+        <thead class="bg-dark text-white">
+          <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Warehouse</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in inventory %}
+          <tr data-product="{{ item.product.Name|lower }}" data-warehouse="{{ item.warehouse.Name|lower }}">
+            <td>{{ item.ProductID }}</td>
+            <td>{{ item.product.Name }}</td>
+            <td>{{ item.warehouse.Name }}</td>
+            <td>{{ item.Quantity }}</td>
+            <td>{{ item.EntryDate }}</td>
+            <td>
+             <!-- Edit Button -->
+<button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ loop.index }}">
+  Edit
+</button>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal{{ loop.index }}" tabindex="-1" aria-labelledby="editModalLabel{{ loop.index }}" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="POST" action="{{ url_for('inventory.edit_inventory', product_id=item.ProductID, warehouse_id=item.WarehouseID) }}">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editModalLabel{{ loop.index }}">Edit Inventory</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label>Quantity</label>
+            <input type="number" class="form-control" name="quantity" value="{{ item.Quantity }}" required>
+          </div>
+          <div class="mb-3">
+            <label>Entry Date</label>
+            <input type="date" class="form-control" name="entry_date" value="{{ item.EntryDate.strftime('%Y-%m-%d') }}">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+              <a href="{{ url_for('inventory.delete_inventory', product_id=item.ProductID, warehouse_id=item.WarehouseID) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this inventory item?')">🗑 Delete</a>
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Search functionality
+  document.getElementById("searchInput").addEventListener("input", function () {
+    const filter = this.value.toLowerCase();
+    document.querySelectorAll("#inventoryTable tbody tr").forEach(row => {
+      const product = row.dataset.product;
+      const warehouse = row.dataset.warehouse;
+      row.style.display = product.includes(filter) || warehouse.includes(filter) ? "" : "none";
+    });
+  });
+</script>
+{% endblock %}

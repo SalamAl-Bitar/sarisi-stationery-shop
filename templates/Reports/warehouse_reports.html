@@ -1,0 +1,102 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <h4 class="mb-4">Warehouse Reports</h4>
+
+  <!-- Query 1 -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5>Total Stock by Category in Warehouse</h5>
+    </div>
+    <div class="card-body">
+      <form method="POST" class="row g-3">
+        <input type="hidden" name="query_type" value="category_stock">
+        <div class="col-md-6">
+          <label for="warehouse_id">Select Warehouse:</label>
+          <select name="warehouse_id" id="warehouse_id" class="form-select" required>
+            <option value="">-- Choose a Warehouse --</option>
+            {% for w in warehouses %}
+              <option value="{{ w[0] }}" {% if selected_warehouse == w[0]|string %}selected{% endif %}>{{ w[1] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">View</button>
+        </div>
+      </form>
+
+      {% if category_stock %}
+      <div class="table-responsive mt-4">
+        <table class="table table-hover align-items-center">
+          <thead>
+            <tr><th>Category Name</th><th>Total Stock</th></tr>
+          </thead>
+          <tbody>
+            {% for cs in category_stock %}
+              <tr><td>{{ cs[0] }}</td><td>{{ cs[1] }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Query 2 -->
+  <div class="card">
+    <div class="card-header">
+      <h5>Products by Category and Supplier</h5>
+    </div>
+    <div class="card-body">
+      <form method="POST" class="row g-3">
+        <input type="hidden" name="query_type" value="supplier_products">
+
+        <div class="col-md-6">
+          <label for="category_id">Select Category:</label>
+          <select name="category_id" id="category_id" class="form-select" required>
+            <option value="">-- Choose a Category --</option>
+            {% for c in categories %}
+              <option value="{{ c[0] }}" {% if selected_category == c[0]|string %}selected{% endif %}>{{ c[1] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label for="supplier_id">Select Supplier:</label>
+          <select name="supplier_id" id="supplier_id" class="form-select" required>
+            <option value="">-- Choose a Supplier --</option>
+            {% for s in suppliers %}
+              <option value="{{ s[0] }}" {% if selected_supplier == s[0]|string %}selected{% endif %}>{{ s[1] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-12 d-flex justify-content-end">
+          <button type="submit" class="btn btn-success">View Products</button>
+        </div>
+      </form>
+
+      {% if supplier_products %}
+      <div class="table-responsive mt-4">
+        <table class="table table-hover align-items-center">
+          <thead>
+            <tr><th>Product ID</th><th>Product Name</th><th>Warehouse</th><th>Entry Date</th></tr>
+          </thead>
+          <tbody>
+            {% for sp in supplier_products %}
+              <tr>
+                <td>{{ sp[0] }}</td>
+                <td>{{ sp[1] }}</td>
+                <td>{{ sp[2] }}</td>
+                <td>{{ sp[3] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

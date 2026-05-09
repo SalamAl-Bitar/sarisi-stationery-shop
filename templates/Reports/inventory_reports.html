@@ -1,0 +1,50 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="card shadow-lg border-0">
+    <div class="card-body">
+      <h4 class="card-title mb-4">Low Stock Inventory Report</h4>
+
+      <!-- Search Form -->
+      <form method="GET" class="form-inline mb-3">
+        <input type="text" name="category" class="form-control mr-2" placeholder="Search by Category" value="{{ category }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <!-- Button to show low-stock -->
+      <form method="POST" class="mb-4">
+        <button type="submit" name="query_type" value="low_stock" class="btn btn-warning">Show Low Stock Products</button>
+      </form>
+
+      {% if low_stock_results %}
+        <div class="table-responsive">
+          <table class="table table-striped table-hover table-bordered">
+            <thead class="thead-dark">
+              <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Warehouse ID</th>
+                <th>Total Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in low_stock_results %}
+                <tr>
+                  <td>{{ row.ProductID }}</td>
+                  <td>{{ row.ProductName }}</td>
+                  <td>{{ row.CategoryName }}</td>
+                  <td>{{ row.WarehouseID }}</td>
+                  <td>{{ row.TotalQuantity }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted">No low-stock products found{% if category %} in "<strong>{{ category }}</strong>"{% endif %}.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <h4 class="mb-4">Staff by Branch</h4>
+
+  <form method="POST" class="mb-4">
+    <div class="row">
+      <div class="col-md-6">
+        <label for="branch_id">Select Branch:</label>
+        <select name="branch_id" id="branch_id" class="form-select" required>
+          <option value="">-- Choose a Branch --</option>
+          {% for b in branches %}
+            <option value="{{ b[0] }}" {% if selected_branch == b[0]|string %}selected{% endif %}>{{ b[1] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">View Staff</button>
+      </div>
+    </div>
+  </form>
+
+  {% if staff %}
+  <div class="card">
+    <div class="card-body">
+      <table class="table table-hover align-items-center mb-0">
+        <thead>
+          <tr>
+            <th>StaffID</th>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>BranchID</th>
+            <th>Email</th>
+            <th>HireDate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in staff %}
+          <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>{{ s[4] }}</td>
+            <td>{{ s[5] }}</td>
+            <td>{{ s[6] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

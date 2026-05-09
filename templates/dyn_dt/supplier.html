@@ -1,0 +1,119 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<!-- ✅ Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title">Supplier List</h4>
+    <a href="{{ url_for('supplier.add_supplier') }}" class="btn btn-primary">➕ Add Supplier</a>
+  </div>
+
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by name or email...">
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover" id="supplierTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in suppliers %}
+          <tr data-name="{{ s.Name }}" data-email="{{ s.Email }}">
+            <td>{{ s.SupplierID }}</td>
+            <td>{{ s.Name }}</td>
+            <td>{{ s.Phone }}</td>
+            <td>{{ s.Email }}</td>
+            <td>
+              <button class="btn btn-warning btn-sm editBtn"
+                      data-id="{{ s.SupplierID }}"
+                      data-name="{{ s.Name }}"
+                      data-phone="{{ s.Phone }}"
+                      data-email="{{ s.Email }}"
+                      data-bs-toggle="modal"
+                      data-bs-target="#editModal">Edit</button>
+              <a href="{{ url_for('supplier.delete_supplier', id=s.SupplierID) }}"
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Delete this supplier?')">Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 🧩 Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" id="editForm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Supplier</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- ✅ Fix: Hidden ID Field -->
+          <input type="hidden" name="id" id="editId">
+          <div class="mb-3">
+            <label>Name</label>
+            <input type="text" name="name" id="editName" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Phone</label>
+            <input type="text" name="phone" id="editPhone" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" name="email" id="editEmail" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Save</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 🔁 JS Logic -->
+<script>
+  document.getElementById("searchInput").addEventListener("keyup", function () {
+    const val = this.value.toLowerCase();
+    document.querySelectorAll("#supplierTable tbody tr").forEach(row => {
+      const name = row.dataset.name.toLowerCase();
+      const email = row.dataset.email.toLowerCase();
+      row.style.display = name.includes(val) || email.includes(val) ? "" : "none";
+    });
+  });
+
+  document.querySelectorAll(".editBtn").forEach(button => {
+    button.addEventListener("click", function () {
+      const id = this.dataset.id;
+      document.getElementById("editId").value = id;
+      document.getElementById("editName").value = this.dataset.name;
+      document.getElementById("editPhone").value = this.dataset.phone;
+      document.getElementById("editEmail").value = this.dataset.email;
+      document.getElementById("editForm").action = "/edit_supplier/" + id;
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h4 class="card-title">Edit Order #{{ order.OrderID }}</h4>
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label>Customer</label>
+        <select name="customer_id" class="form-control">
+          {% for c in customers %}
+          <option value="{{ c.CustomerID }}" {% if c.CustomerID == order.CustomerID %}selected{% endif %}>
+            {{ c.Name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label>Branch</label>
+        <select name="branch_id" class="form-control">
+          {% for b in branches %}
+          <option value="{{ b.BranchID }}" {% if b.BranchID == order.BranchID %}selected{% endif %}>
+            {{ b.Name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <h5>Order Items</h5>
+      <div id="itemsContainer">
+        {% for item in details %}
+        <div class="row mb-2">
+          <div class="col-md-6">
+            <select name="product_ids[]" class="form-control">
+              {% for p in products %}
+              <option value="{{ p.ProductID }}" {% if p.ProductID == item.ProductID %}selected{% endif %}>
+                {{ p.Name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <input type="number" name="quantities[]" class="form-control" value="{{ item.Quantity }}" required>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-success mt-3">Save Changes</button>
+      <a href="{{ url_for('order.view_orders') }}" class="btn btn-secondary mt-3">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

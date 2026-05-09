@@ -1,0 +1,130 @@
+/* === Global Background & Text === */
+body {
+  background-color: #001f3f !important; /* Dark blue */
+  color: #111 !important;               /* Very dark text */
+}
+
+/* === Typography & Containers === */
+h1, h2, h3, h4, h5, h6,
+.card-title,
+label,
+.nav-link,
+.card,
+.card-body,
+.card-header,
+.modal-content {
+  color: #111 !important;
+  background-color: transparent !important;
+}
+
+/* === Tables === */
+.table thead th {
+  background-color: #ffcdd2 !important; /* Light red */
+  color: #222 !important;
+}
+
+.table tbody td {
+  background-color: #ffecec !important; /* Pale red */
+  color: #222 !important;
+}
+
+/* === Form Inputs === */
+input.form-control,
+select.form-control,
+textarea.form-control {
+  background-color: #f2f2f2 !important;
+  border: 1px solid #444;
+  color: #111 !important;
+}
+
+/* === Placeholder Text === */
+::placeholder {
+  color: #555;
+}
+
+/* === Buttons === */
+.btn-danger,
+.btn-warning {
+  background-color: #cc0000 !important;
+  color: white !important;
+}
+
+.btn-danger:hover,
+.btn-warning:hover {
+  background-color: #990000 !important;
+}
+
+/* Sidebar text white */
+#sidenav-main,
+#sidenav-main .nav-link,
+#sidenav-main .nav-link-text,
+#sidenav-main h6 {
+  color: white !important;
+}
+
+/* Dashboard / Main content area */
+.main-content,
+.container-fluid,
+.card,
+.card-header,
+.card-body {
+  background-color: #001f3f !important; /* Dark blue */
+  color: white !important;             /* White text */
+}
+
+/* Table styling */
+.table thead th {
+  background-color: #003366 !important; /* Darker blue for headers */
+  color: white !important;
+}
+
+.table tbody td {
+  background-color: #002b5c !important; /* Slightly lighter than header */
+  color: white !important;
+}
+
+/* Form inputs and placeholders */
+input.form-control,
+select.form-control,
+textarea.form-control {
+  background-color: #003366 !important;
+  border: 1px solid #ccc;
+  color: white !important;
+}
+
+::placeholder {
+  color: #ddd !important;
+}
+
+/* Button colors */
+.btn-danger,
+.btn-warning,
+.btn-primary {
+  background-color: #cc0000 !important;
+  color: white !important;
+}
+
+.btn-danger:hover,
+.btn-warning:hover,
+.btn-primary:hover {
+  background-color: #990000 !important;
+  color: white !important;
+}
+
+/* Sidebar: ensure it's dark with white text */
+#sidenav-main {
+  background-color: #000c1a !important;
+  color: white !important;
+}
+#sidenav-main .nav-link,
+#sidenav-main .nav-link-text,
+#sidenav-main h6 {
+  color: white !important;
+}
+
+/* Table headers (column names) */
+.table thead th {
+  background-color: #003366 !important; /* Dark blue background */
+  color: white !important;              /* White text */
+  font-weight: bold;
+}

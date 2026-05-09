@@ -1,0 +1,115 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title">Purchase List</h4>
+    <a href="{{ url_for('purchase.add_purchase') }}" class="btn btn-primary">➕ Add Purchase</a>
+  </div>
+  <div class="card-body">
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Search by Purchase ID or Supplier...">
+    <div class="table-responsive">
+      <table class="table table-hover" id="purchaseTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Supplier</th>
+            <th>Warehouse</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in purchases %}
+          <tr data-id="{{ p.PurchaseID }}" data-supplier="{{ p.supplier.Name|lower }}">
+            <td>{{ p.PurchaseID }}</td>
+            <td>{{ p.supplier.Name }}</td>
+            <td>{{ p.warehouse.Name }}</td>
+            <td>{{ p.PurchaseDate }}</td>
+            <td>
+              <button class="btn btn-warning btn-sm editBtn"
+                data-id="{{ p.PurchaseID }}"
+                data-supplier="{{ p.SupplierID }}"
+                data-warehouse="{{ p.WarehouseID }}"
+                data-date="{{ p.PurchaseDate }}"
+                data-bs-toggle="modal"
+                data-bs-target="#editModal">
+                Edit
+              </button>
+
+              <a href="{{ url_for('purchase.delete_purchase', id=p.PurchaseID) }}"
+                 class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+              <a href="{{ url_for('purchase.view_purchase_details', id=p.PurchaseID) }}"
+                 class="btn btn-info btn-sm">Details</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="POST" id="editForm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Purchase</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="id" id="editId">
+          <div class="mb-3">
+            <label>Supplier</label>
+            <select name="supplier_id" id="editSupplier" class="form-control" required>
+              {% for s in suppliers %}
+              <option value="{{ s.SupplierID }}">{{ s.Name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label>Warehouse</label>
+            <select name="warehouse_id" id="editWarehouse" class="form-control" required>
+              {% for w in warehouses %}
+              <option value="{{ w.WarehouseID }}">{{ w.Name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label>Purchase Date</label>
+            <input type="date" name="purchase_date" id="editDate" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Save</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Search filter
+  document.getElementById("searchInput").addEventListener("keyup", function () {
+    const search = this.value.toLowerCase();
+    document.querySelectorAll("#purchaseTable tbody tr").forEach(row => {
+      const id = row.dataset.id.toLowerCase();
+      const supplier = row.dataset.supplier.toLowerCase();
+      row.style.display = (id.includes(search) || supplier.includes(search)) ? "" : "none";
+    });
+  });
+
+  // Fill modal form on edit button click
+  document.querySelectorAll(".editBtn").forEach(button => {
+    button.addEventListener("click", function () {
+      document.getElementById("editId").value = this.dataset.id;
+      document.getElementById("editSupplier").value = this.dataset.supplier;
+      document.getElementById("editWarehouse").value = this.dataset.warehouse;
+      document.getElementById("editDate").value = this.dataset.date;
+      document.getElementById("editForm").action = "/purchase/edit_purchase/" + this.dataset.id;
+    });
+  });
+</script>
+{% endblock %}

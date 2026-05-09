@@ -1,0 +1,98 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title">Refund List</h4>
+    <a href="{{ url_for('refunds.add_refund') }}" class="btn btn-primary">➕ Add Refund</a>
+  </div>
+  <div class="card-body">
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Search by Refund ID or Sale ID...">
+    <div class="table-responsive">
+      <table class="table table-hover" id="refundTable">
+        <thead>
+          <tr>
+            <th>Refund ID</th>
+            <th>Sale ID</th>
+            <th>Refund Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in refunds %}
+          <tr data-id="{{ r.RefundID }}" data-sale="{{ r.SaleID }}">
+            <td>{{ r.RefundID }}</td>
+            <td>{{ r.SaleID }}</td>
+            <td>{{ r.RefundDate }}</td>
+            <td>
+              <button class="btn btn-warning btn-sm editBtn"
+                      data-id="{{ r.RefundID }}"
+                      data-sale="{{ r.SaleID }}"
+                      data-date="{{ r.RefundDate }}"
+                      data-bs-toggle="modal" data-bs-target="#editModal">Edit</button>
+              <a href="{{ url_for('refunds.delete_refund', id=r.RefundID) }}"
+                 class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+              <a href="{{ url_for('refunds.view_refund_details', id=r.RefundID) }}"
+                 class="btn btn-info btn-sm">Details</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="POST" id="editForm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Refund</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="id" id="editId">
+          <div class="mb-3">
+            <label>Sale</label>
+            <select name="sale_id" id="editSale" class="form-control" required>
+              {% for s in sales %}
+              <option value="{{ s.SaleID }}">{{ s.SaleID }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label>Refund Date</label>
+            <input type="date" name="refund_date" id="editDate" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Save</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById("searchInput").addEventListener("keyup", function () {
+    const search = this.value.toLowerCase();
+    document.querySelectorAll("#refundTable tbody tr").forEach(row => {
+      const id = row.dataset.id.toLowerCase();
+      const sale = row.dataset.sale.toLowerCase();
+      row.style.display = (id.includes(search) || sale.includes(search)) ? "" : "none";
+    });
+  });
+
+  document.querySelectorAll(".editBtn").forEach(button => {
+    button.addEventListener("click", function () {
+      document.getElementById("editId").value = this.dataset.id;
+      document.getElementById("editSale").value = this.dataset.sale;
+      document.getElementById("editDate").value = this.dataset.date;
+      document.getElementById("editForm").action = "/refunds/edit_refund/" + this.dataset.id;
+
+    });
+  });
+</script>
+{% endblock %}

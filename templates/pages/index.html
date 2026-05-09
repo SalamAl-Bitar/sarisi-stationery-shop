@@ -1,0 +1,86 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+  <!-- Top Stat Cards -->
+  <div class="row">
+    {% set cards = [
+      ('Total Sales', total_sales, 'fas fa-dollar-sign'),
+      ('Total Products', total_products, 'fas fa-boxes'),
+      ('Total Orders', total_orders, 'fas fa-shopping-cart'),
+      ('Total Customers', total_customers, 'fas fa-users')
+    ] %}
+    {% for title, value, icon in cards %}
+    <div class="col-md-3 mb-4">
+      <div class="card bg-sarisi-blue text-white border-0 shadow-sm">
+        <div class="card-body d-flex align-items-center">
+          <div class="me-3">
+            <i class="{{ icon }} fa-2x text-sarisi-red"></i>
+          </div>
+          <div>
+            <h6 class="text-white-50">{{ title }}</h6>
+            <h5 class="text-white">{{ value }}</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Charts -->
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-sarisi-blue text-white">
+          Monthly Sales (Last 6 Months)
+        </div>
+        <div class="card-body">
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-sarisi-blue text-white">
+          Top Categories by Sales
+        </div>
+        <div class="card-body">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const salesChart = new Chart(document.getElementById("salesChart"), {
+  type: 'line',
+  data: {
+    labels: {{ months | tojson }},
+    datasets: [{
+      label: 'Revenue',
+      data: {{ revenues | tojson }},
+      backgroundColor: 'rgba(10, 29, 55, 0.3)',
+      borderColor: '#0A1D37',
+      fill: true,
+      tension: 0.4
+    }]
+  }
+});
+
+const categoryChart = new Chart(document.getElementById("categoryChart"), {
+  type: 'bar',
+  data: {
+    labels: {{ category_labels | tojson }},
+    datasets: [{
+      label: 'Sales',
+      data: {{ category_sales | tojson }},
+      backgroundColor: '#8B1E3F'
+    }]
+  }
+});
+</script>
+{% endblock %}

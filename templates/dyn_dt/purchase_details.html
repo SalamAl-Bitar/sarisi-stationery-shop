@@ -1,0 +1,31 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h4 class="mb-3">Purchase Details - ID: {{ purchase.PurchaseID }}</h4>
+  <p><strong>Supplier:</strong> {{ purchase.supplier.Name }}</p>
+  <p><strong>Warehouse:</strong> {{ purchase.warehouse.Name }}</p>
+  <p><strong>Date:</strong> {{ purchase.PurchaseDate }}</p>
+
+  <table class="table table-bordered mt-4">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Unit Cost</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in details %}
+      <tr>
+        <td>{{ d.product.Name }}</td>
+        <td>{{ d.Quantity }}</td>
+        <td>${{ d.UnitCost }}</td>
+        <td>${{ d.Quantity * d.UnitCost }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="{{ url_for('purchase.view_purchases') }}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

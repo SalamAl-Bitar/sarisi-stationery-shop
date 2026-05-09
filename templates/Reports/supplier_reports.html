@@ -1,0 +1,49 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+
+  <h4>Supplier Total Deliveries</h4>
+
+  <!-- 🔍 Search Bar -->
+  <form method="get" class="mb-3 row g-2">
+    <div class="col-auto">
+      <input
+        type="text"
+        name="supplier_name"
+        class="form-control"
+        placeholder="Search by supplier name…"
+        value="{{ supplier_name }}"
+      >
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  {% if suppliers %}
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Supplier ID</th>
+          <th>Supplier Name</th>
+          <th>Total Delivered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in suppliers %}
+        <tr>
+          <td>{{ s.SupplierID }}</td>
+          <td>{{ s.SupplierName }}</td>
+          <td>{{ s.TotalDelivered }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p>No supplier delivery data{{ ' for "' ~ supplier_name ~ '"' if supplier_name }}.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<h3>Refund Details for Refund ID: {{ refund.RefundID }}</h3>
+<p>Sale ID: {{ refund.SaleID }}</p>
+<p>Refund Date: {{ refund.RefundDate }}</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in details %}
+    <tr>
+      <td>{{ d.product.Name }}</td>
+      <td>{{ d.Quantity }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('refunds.view_refunds') }}" class="btn btn-secondary">Back to Refunds</a>
+{% endblock %}

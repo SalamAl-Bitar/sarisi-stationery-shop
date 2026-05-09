@@ -1,0 +1,45 @@
+{% extends 'layouts/base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h4 class="card-title">Order List</h4>
+    <a href="{{ url_for('order.add_order') }}" class="btn btn-primary">➕ New Order</a>
+  </div>
+  <div class="card-body">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>ID</th><th>Customer</th><th>Branch</th><th>Date</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o.OrderID }}</td>
+          <td>{{ o.customer.Name }}</td>
+          <td>{{ o.Branch.Name }}</td>
+          <td>{{ o.OrderDate }}</td>
+          <td>
+            {% if o.Status == 'Pending' %}
+            <span class="badge bg-warning">Pending</span>
+            {% else %}
+            <span class="badge bg-success">Done</span>
+            {% endif %}
+          </td>
+          <td>
+            <td>
+              {% if o.Status == 'Pending' %}
+              <a href="{{ url_for('order.mark_done', id=o.OrderID) }}" class="btn btn-sm btn-success">✔ Mark as Done</a>
+              {% endif %}
+              <a href="{{ url_for('order.edit_order', id=o.OrderID) }}" class="btn btn-sm btn-warning">Edit</a>
+              <a href="{{ url_for('order.view_order_details', id=o.OrderID) }}" class="btn btn-sm btn-info">Details</a>
+              <a href="{{ url_for('order.delete_order', id=o.OrderID) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this order?')">🗑 Delete</a>
+            </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
